@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>شهودتي الحلوة</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffccde, #ffe6e9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    direction: rtl;
+  }
+  .card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    text-align:center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    max-width:400px;
+  }
+  h1 {
+    font-size: 2rem;
+    color: #c2185b;
+    margin-bottom: 15px;
+  }
+  .lyrics {
+    margin-top:20px;
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity:0;
+    transition: opacity 0.5s ease;
+  }
+  .lyrics.show {
+    opacity:1;
+  }
+  button {
+    padding: 12px 28px;
+    font-size: 1rem;
+    border:none;
+    border-radius:10px;
+    background:#e91e63;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  button:hover {
+    background:#ad1457;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>شهودتي الحلوة ❤️</h1>
+  <p>شنو يسوى العمر بدونج وانتِ العمر كله 💘</p>
+  
+  <!-- زر التشغيل -->
+  <button onclick="playSong()">تشغيل الأغنية</button>
+  
+  <!-- كلمات الأغنية -->
+  <div id="lyrics" class="lyrics">
+    حبك نهر ماي<br>
+    فتره ضمه هاي<br>
+    بالصحوى والاحلام<br>
+    اريدك وياي<br>
+    گلبي تمناك<br>
+    بكل قوته يهواك
+  </div>
+  
+  <!-- مشغل صوت داخلي -->
+  <audio id="song" src="song.mp3"></audio>
+</div>
+
+<script>
+function playSong() {
+  const audio = document.getElementById('song');
+  const lyrics = document.getElementById('lyrics');
+  if(audio.paused){
+    audio.play();
+    lyrics.classList.add('show'); // إظهار الكلمات تدريجيًا
+  } else {
+    audio.pause();
+    lyrics.classList.remove('show');
+  }
+}
+</script>
+
+</body>
+</html>
